@@ -1,129 +1,60 @@
-{!! view_render_event('admin.dashboard.index.top_selling_proudcts.before') !!}
-
-<!-- Top Selling Products Vue Component -->
 <v-dashboard-top-selling-products>
-    <!-- Shimmer -->
-    <x-admin::shimmer.dashboard.index.top-selling-products />
-</v-dashboard-top-selling-products>
-
-{!! view_render_event('admin.dashboard.index.top_selling_proudcts.after') !!}
-
-@pushOnce('scripts')
-    <script
-        type="text/x-template"
-        id="v-dashboard-top-selling-products-template"
-    >
-        <!-- Shimmer -->
-        <template v-if="isLoading">
-            <x-admin::shimmer.dashboard.index.top-selling-products />
-        </template>
-
-        <!-- Total Sales Section -->
-        <template v-else>
-            <div class="w-full rounded-lg border border-gray-300 bg-white dark:border-gray-800 dark:bg-gray-900">
-                <div class="flex items-center justify-between p-4">
-                    <p class="text-base font-semibold text-gray-600 dark:text-gray-300">
-                        @lang('admin::app.dashboard.index.top-selling-products.title')
-                    </p>
-                </div>
-
-                <!-- Top Selling Products Details -->
-                <div
-                    class="flex flex-col"
-                    v-if="report.statistics.length"
-                >
-                    <a
-                        :href="'{{ route('admin.products.view', ':id') }}'.replace(':id', item.id)"
-                        class="flex gap-2.5 border-b p-4 transition-all last:border-b-0 hover:bg-gray-50 dark:border-gray-800 dark:hover:bg-gray-950"
-                        target="_blank"
-                        v-for="item in report.statistics"
-                    >
-                        <!-- Product Details -->
-                        <div class="flex w-full flex-col gap-1.5">
-                            <p
-                                class="text-gray-600 dark:text-gray-300"
-                                v-text="item.name"
-                            >
-                            </p>
-
-                            <div class="flex justify-between">
-                                <p class="font-medium text-gray-800 dark:text-white">
-                                    @{{ item.formatted_price }}
-                                </p>
-
-                                <p class="font-normal text-gray-800 dark:text-white">
-                                    @{{ item.formatted_revenue }}
-                                </p>
-                            </div>
+    <template #loading>
+        <div class="dash-card">
+            <div class="dash-card-header">
+                <div class="h-5 w-40 rounded shimmer"></div>
+            </div>
+            <div class="dash-card-body">
+                @for ($i = 0; $i < 5; $i++)
+                    <div class="flex items-center gap-3 py-3">
+                        <div class="h-10 w-10 rounded-lg shimmer"></div>
+                        <div class="flex-1 space-y-2">
+                            <div class="h-4 w-28 rounded shimmer"></div>
+                            <div class="h-3 w-20 rounded shimmer"></div>
                         </div>
-                    </a>
-                </div>
-
-                <!-- Empty Product Design -->
-                <div
-                    class="flex flex-col gap-8 p-4"
-                    v-else
-                >
-                    <div class="grid justify-center justify-items-center gap-3.5 py-2.5">
-                        <!-- Placeholder Image -->
-                        <img
-                            src="{{ vite()->asset('images/empty-placeholders/products.svg') }}"
-                            class="dark:mix-blend-exclusion dark:invert"
-                        >
-
-                        <!-- Add Variants Information -->
-                        <div class="flex flex-col items-center">
-                            <p class="text-base font-semibold text-gray-400">
-                                @lang('admin::app.dashboard.index.top-selling-products.empty-title')
-                            </p>
-
-                            <p class="text-gray-400">
-                                @lang('admin::app.dashboard.index.top-selling-products.empty-info')
-                            </p>
+                        <div class="text-right space-y-2">
+                            <div class="ml-auto h-4 w-16 rounded shimmer"></div>
+                            <div class="ml-auto h-3 w-12 rounded shimmer"></div>
                         </div>
                     </div>
-                </div>
+                @endfor
             </div>
-        </template>
-    </script>
+        </div>
+    </template>
 
-    <script type="module">
-        app.component('v-dashboard-top-selling-products', {
-            template: '#v-dashboard-top-selling-products-template',
-
-            data() {
-                return {
-                    report: [],
-
-                    isLoading: true,
-                }
-            },
-
-            mounted() {
-                this.getStats({});
-
-                this.$emitter.on('reporting-filter-updated', this.getStats);
-            },
-
-            methods: {
-                getStats(filters) {
-                    this.isLoading = true;
-
-                    var filters = Object.assign({}, filters);
-
-                    filters.type = 'top-selling-products';
-
-                    this.$axios.get("{{ route('admin.dashboard.stats') }}", {
-                            params: filters
-                        })
-                        .then(response => {
-                            this.report = response.data;
-
-                            this.isLoading = false;
-                        })
-                        .catch(error => {});
-                }
-            }
-        });
-    </script>
-@endPushOnce
+    <template #default="{ topSellingProducts }">
+        <div class="dash-card">
+            <div class="dash-card-header">
+                <h2 class="dash-card-title">{{ __('admin::app.dashboard.top-selling-products') }}</h2>
+            </div>
+            <div class="dash-card-body p-0">
+                @if (count($topSellingProducts) > 0)
+                    <div class="top-items-list">
+                        @foreach ($topSellingProducts as $product)
+                            <a href="{{ route('admin.products.view', $product['id']) }}" class="top-item">
+                                <div class="top-item-avatar bg-gradient-to-br from-cyan-400 to-blue-500 text-white text-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
+                                    </svg>
+                                </div>
+                                <div class="top-item-info">
+                                    <p class="top-item-name">{{ $product['name'] }}</p>
+                                    <p class="top-item-detail">{{ core()->formatPrice($product['price']) }}</p>
+                                </div>
+                                <div class="top-item-meta">
+                                    <p class="top-item-value">{{ $product['total_quantity'] ?? 0 }}</p>
+                                    <p class="top-item-sub">{{ __('admin::app.dashboard.sold') }}</p>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="dashboard-empty">
+                        <img src="{{ asset('images/empty-charts.svg') }}" alt="" />
+                        <p class="dashboard-empty-title">{{ __('admin::app.dashboard.no-records') }}</p>
+                    </div>
+                @endif
+            </div>
+        </div>
+    </template>
+</v-dashboard-top-selling-products>

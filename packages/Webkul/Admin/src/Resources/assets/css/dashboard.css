@@ -1,0 +1,337 @@
+/* ============================================
+   Krayin CRM – Modern Dashboard Redesign
+   ============================================ */
+
+/* Dashboard Wrapper */
+.dashboard-wrapper {
+  @apply relative;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+  @apply mb-8;
+}
+
+.dashboard-header h1 {
+  @apply text-3xl font-bold tracking-tight text-gray-900 dark:text-white;
+}
+
+.dashboard-header p {
+  @apply mt-1 text-sm text-gray-500 dark:text-gray-400;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+  @apply grid grid-cols-1 gap-6 xl:grid-cols-3;
+}
+
+.dashboard-grid .dashboard-main {
+  @apply col-span-1 flex flex-col gap-6 xl:col-span-2;
+}
+
+.dashboard-grid .dashboard-sidebar {
+  @apply col-span-1 flex flex-col gap-6;
+}
+
+/* ---- Stat Cards ---- */
+.stat-card {
+  @apply relative overflow-hidden rounded-2xl border-0 bg-white p-6 shadow-sm transition-all duration-300 dark:bg-gray-900;
+}
+
+.stat-card:hover {
+  @apply -translate-y-0.5 shadow-md;
+}
+
+.stat-card-inner {
+  @apply relative z-10;
+}
+
+.stat-card-icon {
+  @apply mb-4 flex h-12 w-12 items-center justify-center rounded-xl;
+}
+
+.stat-card-icon svg {
+  @apply h-6 w-6;
+}
+
+.stat-card-label {
+  @apply mb-1 text-sm font-medium text-gray-500 dark:text-gray-400;
+}
+
+.stat-card-value {
+  @apply text-2xl font-bold text-gray-900 dark:text-white;
+}
+
+.stat-card-change {
+  @apply mt-2 flex items-center gap-1 text-sm font-semibold;
+}
+
+.stat-card-change.positive {
+  @apply text-emerald-600 dark:text-emerald-400;
+}
+
+.stat-card-change.negative {
+  @apply text-red-500 dark:text-red-400;
+}
+
+.stat-card-bg-shape {
+  @apply absolute -right-4 -top-4 h-24 w-24 rounded-full opacity-10;
+}
+
+/* Color Variants */
+.stat-card--purple .stat-card-icon {
+  @apply bg-violet-100 text-violet-600 dark:bg-violet-900/40 dark:text-violet-400;
+}
+.stat-card--purple .stat-card-bg-shape {
+  @apply bg-violet-500;
+}
+
+.stat-card--blue .stat-card-icon {
+  @apply bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400;
+}
+.stat-card--blue .stat-card-bg-shape {
+  @apply bg-blue-500;
+}
+
+.stat-card--emerald .stat-card-icon {
+  @apply bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400;
+}
+.stat-card--emerald .stat-card-bg-shape {
+  @apply bg-emerald-500;
+}
+
+.stat-card--amber .stat-card-icon {
+  @apply bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400;
+}
+.stat-card--amber .stat-card-bg-shape {
+  @apply bg-amber-500;
+}
+
+.stat-card--rose .stat-card-icon {
+  @apply bg-rose-100 text-rose-600 dark:bg-rose-900/40 dark:text-rose-400;
+}
+.stat-card--rose .stat-card-bg-shape {
+  @apply bg-rose-500;
+}
+
+.stat-card--cyan .stat-card-icon {
+  @apply bg-cyan-100 text-cyan-600 dark:bg-cyan-900/40 dark:text-cyan-400;
+}
+.stat-card--cyan .stat-card-bg-shape {
+  @apply bg-cyan-500;
+}
+
+/* ---- Card Panels ---- */
+.dash-card {
+  @apply overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900;
+}
+
+.dash-card-header {
+  @apply flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-gray-800;
+}
+
+.dash-card-title {
+  @apply text-lg font-semibold text-gray-900 dark:text-white;
+}
+
+.dash-card-body {
+  @apply p-6;
+}
+
+/* ---- Revenue Card ---- */
+.revenue-card {
+  @apply grid gap-6 md:grid-cols-2;
+}
+
+.revenue-stat {
+  @apply flex flex-col gap-3 rounded-xl bg-gradient-to-br p-6;
+}
+
+.revenue-stat--won {
+  @apply from-emerald-50 to-emerald-100/50 dark:from-emerald-900/30 dark:to-emerald-800/10;
+}
+
+.revenue-stat--lost {
+  @apply from-red-50 to-red-100/50 dark:from-red-900/30 dark:to-red-800/10;
+}
+
+.revenue-stat-label {
+  @apply text-sm font-medium text-gray-600 dark:text-gray-400;
+}
+
+.revenue-stat-value {
+  @apply text-2xl font-bold;
+}
+
+.revenue-stat-value.text-won {
+  @apply text-emerald-600 dark:text-emerald-400;
+}
+
+.revenue-stat-value.text-lost {
+  @apply text-red-600 dark:text-red-400;
+}
+
+/* ---- Chart Container ---- */
+.chart-container {
+  @apply relative w-full;
+}
+
+.chart-legend {
+  @apply mt-4 flex flex-wrap items-center justify-center gap-5;
+}
+
+.chart-legend-item {
+  @apply flex items-center gap-2;
+}
+
+.chart-legend-dot {
+  @apply h-3 w-3 rounded-full;
+}
+
+.chart-legend-label {
+  @apply text-xs font-medium text-gray-500 dark:text-gray-400;
+}
+
+/* ---- Sidebar Widget ---- */
+.sidebar-widget {
+  @apply rounded-2xl border border-gray-100 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900;
+}
+
+.sidebar-widget-header {
+  @apply border-b border-gray-100 px-5 py-4 dark:border-gray-800;
+}
+
+.sidebar-widget-title {
+  @apply text-base font-semibold text-gray-900 dark:text-white;
+}
+
+.sidebar-widget-body {
+  @apply p-5;
+}
+
+/* ---- Top Items List ---- */
+.top-items-list {
+  @apply divide-y divide-gray-100 dark:divide-gray-800;
+}
+
+.top-item {
+  @apply flex items-center gap-3 px-4 py-3 transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/50;
+}
+
+.top-item-avatar {
+  @apply flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold;
+}
+
+.top-item-info {
+  @apply flex-1;
+}
+
+.top-item-name {
+  @apply text-sm font-semibold text-gray-900 dark:text-white;
+}
+
+.top-item-detail {
+  @apply text-xs text-gray-500 dark:text-gray-400;
+}
+
+.top-item-meta {
+  @apply text-right;
+}
+
+.top-item-value {
+  @apply text-sm font-bold text-gray-900 dark:text-white;
+}
+
+.top-item-sub {
+  @apply text-xs text-gray-500 dark:text-gray-400;
+}
+
+/* ---- Empty State ---- */
+.dashboard-empty {
+  @apply flex flex-col items-center gap-3 py-8 text-center;
+}
+
+.dashboard-empty img {
+  @apply h-20 w-20 opacity-50;
+}
+
+.dashboard-empty-title {
+  @apply text-sm font-semibold text-gray-400;
+}
+
+.dashboard-empty-text {
+  @apply text-xs text-gray-400;
+}
+
+/* ---- Date Filters ---- */
+.date-filters {
+  @apply flex items-center gap-3;
+}
+
+.date-filter-input {
+  @apply h-10 w-[150px] rounded-xl border border-gray-200 bg-white px-4 text-sm text-gray-700 transition-all focus:border-violet-400 focus:ring-2 focus:ring-violet-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:focus:border-violet-500 dark:focus:ring-violet-900/30;
+}
+
+/* ---- Quick Stats Row ---- */
+.quick-stats-grid {
+  @apply grid grid-cols-2 gap-4 lg:grid-cols-3;
+}
+
+@media (max-width: 768px) {
+  .quick-stats-grid {
+    @apply grid-cols-1;
+  }
+}
+
+/* ---- Funnel Chart Area ---- */
+.funnel-chart-wrapper {
+  @apply relative;
+}
+
+.funnel-chart-wrapper canvas {
+  @apply w-full;
+}
+
+.funnel-list {
+  @apply absolute left-0 top-0 flex w-full flex-col;
+}
+
+.funnel-list-item {
+  @apply flex items-center justify-between border-b border-gray-100 px-2 py-2 last:border-0 dark:border-gray-800;
+}
+
+/* ---- Doughnut Section ---- */
+.doughnut-section {
+  @apply flex flex-col items-center gap-4 px-4 pt-4;
+}
+
+.doughnut-legend {
+  @apply flex flex-wrap justify-center gap-4;
+}
+
+.doughnut-legend-item {
+  @apply flex items-center gap-2 whitespace-nowrap;
+}
+
+/* ---- Animation ---- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+.animate-delay-1 { animation-delay: 0.05s; }
+.animate-delay-2 { animation-delay: 0.1s; }
+.animate-delay-3 { animation-delay: 0.15s; }
+.animate-delay-4 { animation-delay: 0.2s; }
+.animate-delay-5 { animation-delay: 0.25s; }
+.animate-delay-6 { animation-delay: 0.3s; }
