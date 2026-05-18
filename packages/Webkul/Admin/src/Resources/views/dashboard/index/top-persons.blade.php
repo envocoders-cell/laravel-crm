@@ -1,120 +1,50 @@
-{!! view_render_event('admin.dashboard.index.top_persons.before') !!}
-
-<!-- Top Selling Products Vue Component -->
 <v-dashboard-top-persons>
-    <!-- Shimmer -->
-    <x-admin::shimmer.dashboard.index.top-persons />
-</v-dashboard-top-persons>
-
-{!! view_render_event('admin.dashboard.index.top_persons.after') !!}
-
-@pushOnce('scripts')
-    <script
-        type="text/x-template"
-        id="v-dashboard-top-persons-template"
-    >
-        <!-- Shimmer -->
-        <template v-if="isLoading">
-            <x-admin::shimmer.dashboard.index.top-persons />
-        </template>
-
-        <!-- Total Sales Section -->
-        <template v-else>
-            <div class="w-full rounded-lg border border-gray-300 bg-white dark:border-gray-800 dark:bg-gray-900">
-                <div class="flex items-center justify-between p-4">
-                    <p class="text-base font-semibold text-gray-600 dark:text-gray-300">
-                        @lang('admin::app.dashboard.index.top-persons.title')
-                    </p>
-                </div>
-
-                <!-- Top Selling Products Details -->
-                <div
-                    class="flex flex-col"
-                    v-if="report.statistics.length"
-                >
-                    <a
-                        :href="'{{ route('admin.contacts.persons.view', ':id') }}'.replace(':id', item.id)"
-                        class="flex gap-2.5 border-b p-4 transition-all last:border-b-0 hover:bg-gray-50 dark:border-gray-800 dark:hover:bg-gray-950"
-                        target="_blank"
-                        v-for="item in report.statistics"
-                    >
-                        <!-- Person Initials -->
-                        <x-admin::avatar ::name="item.name" />
-
-                        <!-- Person Details -->
-                        <div class="flex flex-col gap-1">
-                            <p class="font-medium text-gray-800 dark:text-white">@{{ item.name }}</p>
-
-                            <p class="font-normal text-gray-800 dark:text-white">@{{ item.emails.map(item => item.value).join(', ') }}</p>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Empty Product Design -->
-                <div
-                    class="flex flex-col gap-8 p-4"
-                    v-else
-                >
-                    <div class="grid justify-center justify-items-center gap-3.5 py-2.5">
-                        <!-- Placeholder Image -->
-                        <img
-                            src="{{ vite()->asset('images/empty-placeholders/users.svg') }}"
-                            class="dark:mix-blend-exclusion dark:invert"
-                        >
-
-                        <!-- Add Variants Information -->
-                        <div class="flex flex-col items-center">
-                            <p class="text-base font-semibold text-gray-400">
-                                @lang('admin::app.dashboard.index.top-persons.empty-title')
-                            </p>
-
-                            <p class="text-gray-400">
-                                @lang('admin::app.dashboard.index.top-persons.empty-info')
-                            </p>
+    <template #loading>
+        <div class="dash-card">
+            <div class="dash-card-header">
+                <div class="h-5 w-36 rounded shimmer"></div>
+            </div>
+            <div class="dash-card-body">
+                @for ($i = 0; $i < 5; $i++)
+                    <div class="flex items-center gap-3 py-3">
+                        <div class="h-10 w-10 rounded-full shimmer"></div>
+                        <div class="flex-1 space-y-2">
+                            <div class="h-4 w-28 rounded shimmer"></div>
+                            <div class="h-3 w-36 rounded shimmer"></div>
                         </div>
                     </div>
-                </div>
+                @endfor
             </div>
-        </template>
-    </script>
+        </div>
+    </template>
 
-    <script type="module">
-        app.component('v-dashboard-top-persons', {
-            template: '#v-dashboard-top-persons-template',
-
-            data() {
-                return {
-                    report: [],
-
-                    isLoading: true,
-                }
-            },
-
-            mounted() {
-                this.getStats({});
-
-                this.$emitter.on('reporting-filter-updated', this.getStats);
-            },
-
-            methods: {
-                getStats(filters) {
-                    this.isLoading = true;
-
-                    var filters = Object.assign({}, filters);
-
-                    filters.type = 'top-persons';
-
-                    this.$axios.get("{{ route('admin.dashboard.stats') }}", {
-                            params: filters
-                        })
-                        .then(response => {
-                            this.report = response.data;
-
-                            this.isLoading = false;
-                        })
-                        .catch(error => {});
-                }
-            }
-        });
-    </script>
-@endPushOnce
+    <template #default="{ topPersons }">
+        <div class="dash-card">
+            <div class="dash-card-header">
+                <h2 class="dash-card-title">{{ __('admin::app.dashboard.top-persons') }}</h2>
+            </div>
+            <div class="dash-card-body p-0">
+                @if (count($topPersons) > 0)
+                    <div class="top-items-list">
+                        @foreach ($topPersons as $person)
+                            <a href="{{ route('admin.contacts.persons.view', $person['id']) }}" class="top-item">
+                                <div class="top-item-avatar bg-gradient-to-br from-violet-400 to-indigo-500 text-white">
+                                    {{ strtoupper(substr($person['name'], 0, 1)) }}
+                                </div>
+                                <div class="top-item-info">
+                                    <p class="top-item-name">{{ $person['name'] }}</p>
+                                    <p class="top-item-detail">{{ $person['emails'][0] ?? '' }}</p>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="dashboard-empty">
+                        <img src="{{ asset('images/empty-charts.svg') }}" alt="" />
+                        <p class="dashboard-empty-title">{{ __('admin::app.dashboard.no-records') }}</p>
+                    </div>
+                @endif
+            </div>
+        </div>
+    </template>
+</v-dashboard-top-persons>
